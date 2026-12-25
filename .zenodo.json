@@ -1,5 +1,5 @@
 {
-  "title": "Zero-Hypothesis Curved 2D and 3D Nonlinear Non-Abelian Scattering Rigidity in Lean 4",
+  "title": "Zero-Hypothesis Curved and Positive-Curvature 2D and 3D Nonlinear Non-Abelian Scattering Rigidity in Lean 4",
   "creators": [
     {
       "name": "Niedzielski, Skyler"
@@ -12,8 +12,8 @@
     "Mathlib",
     "non-Abelian X-ray transform",
     "scattering rigidity",
+    "positive curvature",
     "Pestov identity",
-    "Liouville invariance",
     "inverse problems"
   ]
 }

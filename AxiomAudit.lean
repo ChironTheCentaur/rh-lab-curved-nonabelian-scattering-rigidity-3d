@@ -2,11 +2,10 @@
 Copyright 2026 Skyler Niedzielski.
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 -/
-module
+import Palomar.Solution
 
-public import Palomar.Solution
-
-#print axioms CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_curved_2d_zero_hyp
+#print axioms CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_posCurv_2d_zero_hyp
+#print axioms CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_posCurv_3d_cube_zero_hyp
 #print axioms CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_curved_3d_cube_zero_hyp
 #print axioms CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_orthogonal_preservation_3d
-#print axioms CurvedNonAbelianScatteringRigidity3DChallenge.concrete_curved_nonabelian_so3_witness_3d
+#print axioms CurvedNonAbelianScatteringRigidity3DChallenge.concrete_posCurv_nonabelian_so3_witness_3d

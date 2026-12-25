@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: Zero-Hypothesis Curved 2D and 3D Nonlinear Non-Abelian Scattering Rigidity (K < 0, O(m) Preservation & so(3) Witness)
-  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of zero-hypothesis curved 2D and 3D nonlinear non-Abelian scattering rigidity on strictly negatively curved conformal squares (Q_L, e^(2 mu_eps) I_2) (0 < eps <= 1/4, K < 0) and 3D cubes Q_L^3 foliated by curved K < 0 slices: (1) proves Liouville volume preservation of the curved geodesic flow and a universal curved geodesic Poincare inequality with explicit escape time T(eps, L), discharging both the assumed Poincare constant C_P and the assumed transport solution U via the coupled nonlinear matrix ODE flow; (2) proves curved 2D and 3D cube boundary-fixing GL(m, R) gauge equivalence directly from equal curved geodesic parallel-transport scattering data with zero real-analyticity and zero unitarity restriction; (3) proves automatic O(m) orthogonal-group preservation (g^T g = 1) for skew-symmetric so(m) connections; and (4) constructs a concrete non-commuting curved so(3) 3D witness ([A_0(0), A_1(0)] != 0, K < 0) satisfying every hypothesis.'
+  name: Zero-Hypothesis Curved and Positive-Curvature 2D and 3D Non-Abelian Scattering Rigidity (K_g > 0, O(m) Preservation & so(3) Witness)
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization breaking the non-positive Gaussian curvature barrier (K_g <= 0) for 2D and 3D nonlinear non-Abelian scattering rigidity, with zero assumed transport solution U, zero assumed Poincare constant C_P, zero real-analyticity, and zero unitarity restriction: (1) proves curved Liouville volume invariance, universal curved geodesic Poincare inequality, coupled matrix ODE transport passage, and a positive-curvature matrix Pestov inequality giving 2D and 3D cube boundary-fixing GL(m, R) gauge equivalence under K_g <= kappa with T^2 * (M_eff^2 + kappa) < 1 (allowing strictly positive K_g > 0); (2) proves curved K < 0 3D cube scattering rigidity on hypConfFactor eps and automatic O(m) orthogonal-group preservation for so(m) connections; and (3) constructs an explicit strictly positively curved bump metric (K_g(0, 0) > 1/100 > 0, K_g <= 2/125, T = 3) with non-commuting so(3) connections satisfying every hypothesis unconditionally.'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -26,7 +26,7 @@ sources:
   location: Geometric and Functional Analysis 22 (2012), no. 5, 1460-1489; doi:10.1007/s00039-012-0183-6
   relationship: adapts
   author_endorsement: n/a
-  note: Closes the full end-to-end curved 2D nonlinear non-Abelian scattering problem directly from parallel-transport scattering data by combining curved Liouville volume invariance, a universal curved geodesic Poincare inequality, coupled ODE transport-solution construction, and the Frobenius matrix Pestov identity.
+  note: Extends the 2D Pestov identity for connections and Higgs fields past the K_g <= 0 barrier to K_g <= kappa with T^2 * (M_eff^2 + kappa) < 1, closing the full end-to-end nonlinear scattering problem directly from parallel-transport scattering data via curved Liouville invariance and coupled ODE flow passage.
 - title: The geodesic X-ray transform with matrix weights
   authors:
   - Gabriel P. Paternain
@@ -37,10 +37,10 @@ sources:
   location: American Journal of Mathematics 141 (2019), no. 6, 1707-1750; doi:10.1353/ajm.2019.0044
   relationship: adapts
   author_endorsement: n/a
-  note: Extends curved 2D zero-hypothesis nonlinear non-Abelian scattering equivalence to global 3D cube boundary-fixing gauge equivalence across horizontal and vertical K < 0 slices, with automatic O(m) preservation for so(m) connections and a concrete non-commuting so(3) witness.
+  note: Establishes 3D cube global boundary-fixing GL(m, R) gauge equivalence for both strictly positive-curvature (K_g > 0) and negative-curvature (K_g < 0) slice foliations with automatic O(m) preservation for so(m) connections and a concrete strictly positive-curvature so(3) witness.
 completeness:
   scope: complete
-  note: All 4 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  note: All 5 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -56,11 +56,11 @@ automation:
       wall_time: not tracked
       spend_usd: subscription-based
       hardware: cloud Linux VM
-    prompting_notes: Formalized exact Liouville invariance of curved conformal geodesic flows, universal curved geodesic Poincare inequality, coupled matrix ODE transport-solution passage from equal non-Abelian scattering data, 2D and 3D cube curved zero-hypothesis gauge equivalence, automatic O(m) preservation, and the concrete non-commuting curved so(3) 3D witness.
+    prompting_notes: Formalized exact Liouville invariance, universal curved geodesic Poincare inequality, coupled matrix ODE transport passage, positive-curvature matrix Pestov energy inequality under K_g <= kappa, 2D and 3D cube zero-hypothesis gauge equivalence, automatic O(m) preservation, and the strictly positive-curvature bump metric + non-commuting so(3) witness.
   spend_usd: subscription-based
   notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
 fidelity:
-  divergences: 'None between Palomar.Challenge and Palomar.Solution. Both curved 2D and 3D scattering rigidity theorems work on the concrete strictly negatively curved conformal metric e^(2 mu_eps) I_2 (mu_eps(x, y) = eps log(1 + x^2 + y^2), 0 < eps <= 1/4) under the explicit smallness bound T(eps, L)^2 * naSmoothMeffSq 1 M_A M_Phi < 1, with zero assumed transport solution U and zero assumed Poincare constant C_P.'
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. All curved and positive-curvature scattering theorems require zero assumed transport solution U and zero assumed Poincare constant C_P, working directly from parallel-transport scattering data along the unique global geodesic flow.'
 review:
   status: self-assessed
   reviewers:
@@ -69,25 +69,30 @@ review:
 alignment:
   namespace: CurvedNonAbelianScatteringRigidity3DChallenge
   statements:
-  - source: Zero-hypothesis curved 2D nonlinear non-Abelian scattering rigidity (K < 0)
-    lean: CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_curved_2d_zero_hyp
+  - source: Zero-hypothesis 2D positive-curvature non-Abelian scattering rigidity (K_g <= kappa, T^2*(M_eff^2 + kappa) < 1)
+    lean: CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_posCurv_2d_zero_hyp
     module: Palomar.Solution
     status: proved
-    note: Bridges via odeFlowEps to NonAbelianCurvedScatteringRigidity3D.naScattering_curved_2D_gaugeEquiv_zeroHyp.
-  - source: Zero-hypothesis curved 3D cube nonlinear non-Abelian scattering rigidity (K < 0)
+    note: Bridges to NonAbelianPositiveCurvScatteringRigidity3D.naScattering_posCurv_2D_gaugeEquiv_zeroHyp.
+  - source: Zero-hypothesis 3D cube positive-curvature non-Abelian scattering rigidity (K_g <= kappa, T^2*(M_eff^2 + kappa) < 1)
+    lean: CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_posCurv_3d_cube_zero_hyp
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to NonAbelianPositiveCurvScatteringRigidity3D.naScattering_posCurv_3D_cube_gaugeEquiv_zeroHyp.
+  - source: Zero-hypothesis curved 3D cube non-Abelian scattering rigidity on hypConfFactor eps (K < 0)
     lean: CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_curved_3d_cube_zero_hyp
     module: Palomar.Solution
     status: proved
-    note: Bridges via odeFlowEps to NonAbelianCurvedScatteringRigidity3D.naScattering_curved_3D_cube_gaugeEquiv_zeroHyp.
+    note: Bridges to NonAbelianCurvedScatteringRigidity3D.naScattering_curved_3D_cube_gaugeEquiv_zeroHyp.
   - source: Automatic O(m) orthogonal-group preservation for so(m) connections on the 3D cube
     lean: CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_orthogonal_preservation_3d
     module: Palomar.Solution
     status: proved
-    note: Delegates directly to NonAbelianCurvedScatteringRigidity3D.naScattering_orthogonal_preservation_3D.
-  - source: Concrete non-commuting curved so(3) 3D scattering witness (eps = 1/4, K < 0)
-    lean: CurvedNonAbelianScatteringRigidity3DChallenge.concrete_curved_nonabelian_so3_witness_3d
+    note: Delegates to NonAbelianCurvedScatteringRigidity3D.naScattering_orthogonal_preservation_3D.
+  - source: Concrete strictly positive-curvature bump metric (K_g(0, 0) > 1/100) + non-commuting so(3) 3D witness
+    lean: CurvedNonAbelianScatteringRigidity3DChallenge.concrete_posCurv_nonabelian_so3_witness_3d
     module: Palomar.Solution
     status: proved
-    note: Combines concrete_curved_nonabelian_scattering_witness_3D with hypConfFactor_satisfies_flow_hypotheses.
+    note: Combines concrete_posCurv_nonabelian_scattering_witness_3D with posBumpConfFactor_satisfies_flow_hypotheses.
 acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
 related_formalizations: []

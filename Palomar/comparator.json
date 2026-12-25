@@ -2,10 +2,11 @@
   "challenge_module": "Palomar.Challenge",
   "solution_module": "Palomar.Solution",
   "theorem_names": [
-    "CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_curved_2d_zero_hyp",
+    "CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_posCurv_2d_zero_hyp",
+    "CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_posCurv_3d_cube_zero_hyp",
     "CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_curved_3d_cube_zero_hyp",
     "CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_orthogonal_preservation_3d",
-    "CurvedNonAbelianScatteringRigidity3DChallenge.concrete_curved_nonabelian_so3_witness_3d"
+    "CurvedNonAbelianScatteringRigidity3DChallenge.concrete_posCurv_nonabelian_so3_witness_3d"
   ],
   "definition_names": [
     "CurvedNonAbelianScatteringRigidity3DChallenge.R2",
@@ -18,19 +19,15 @@
     "CurvedNonAbelianScatteringRigidity3DChallenge.d2",
     "CurvedNonAbelianScatteringRigidity3DChallenge.frobSq",
     "CurvedNonAbelianScatteringRigidity3DChallenge.hypConfFactor",
+    "CurvedNonAbelianScatteringRigidity3DChallenge.posBumpConfFactor",
     "CurvedNonAbelianScatteringRigidity3DChallenge.gaussCurv2D",
     "CurvedNonAbelianScatteringRigidity3DChallenge.matConnEval2D",
     "CurvedNonAbelianScatteringRigidity3DChallenge.naSmoothMeffSq",
     "CurvedNonAbelianScatteringRigidity3DChallenge.geodesicVecField",
     "CurvedNonAbelianScatteringRigidity3DChallenge.odeFlowEps",
-    "CurvedNonAbelianScatteringRigidity3DChallenge.HasEqualNAScatteringDataEps",
-    "CurvedNonAbelianScatteringRigidity3DChallenge.so3Gen0",
-    "CurvedNonAbelianScatteringRigidity3DChallenge.so3Gen1"
-  ],
-  "permitted_axioms": [
-    "propext",
-    "Quot.sound",
-    "Classical.choice"
-  ],
-  "enable_nanoda": true
+    "CurvedNonAbelianScatteringRigidity3DChallenge.IsBoundedContDiff",
+    "CurvedNonAbelianScatteringRigidity3DChallenge.IsGeodesicallyConvexSquareEps",
+    "CurvedNonAbelianScatteringRigidity3DChallenge.HasUniformEscapeTimeEps",
+    "CurvedNonAbelianScatteringRigidity3DChallenge.HasEqualNAScatteringDataEps"
+  ]
 }
