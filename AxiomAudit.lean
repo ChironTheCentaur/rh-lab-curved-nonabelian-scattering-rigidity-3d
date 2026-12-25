@@ -2,7 +2,9 @@
 Copyright 2026 Skyler Niedzielski.
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 -/
-import Palomar.Solution
+module
+
+public import Palomar.Solution
 
 #print axioms CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_posCurv_2d_zero_hyp
 #print axioms CurvedNonAbelianScatteringRigidity3DChallenge.naScattering_posCurv_3d_cube_zero_hyp

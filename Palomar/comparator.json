@@ -29,5 +29,11 @@
     "CurvedNonAbelianScatteringRigidity3DChallenge.IsGeodesicallyConvexSquareEps",
     "CurvedNonAbelianScatteringRigidity3DChallenge.HasUniformEscapeTimeEps",
     "CurvedNonAbelianScatteringRigidity3DChallenge.HasEqualNAScatteringDataEps"
-  ]
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
 }
