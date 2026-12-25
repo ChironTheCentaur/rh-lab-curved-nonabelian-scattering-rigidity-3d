@@ -102,7 +102,8 @@ private lemma toExtGeoConvex {a : ℝ} {μ : R2 → ℝ} {M K : ℝ≥0}
   have hres := h p t₁ t₂ t ht1 ht2
     (by rwa [geoFlowEps_eq hM hK t₁ p]) (by rwa [geoFlowEps_eq hM hK t₁ p])
     (by rwa [geoFlowEps_eq hM hK t₂ p]) (by rwa [geoFlowEps_eq hM hK t₂ p])
-  exact ⟨by rwa [← geoFlowEps_eq hM hK t p], by rwa [← geoFlowEps_eq hM hK t p]⟩
+  exact ⟨by rw [← geoFlowEps_eq hM hK t p]; exact hres.1,
+    by rw [← geoFlowEps_eq hM hK t p]; exact hres.2⟩
 
 private lemma fromExtGeoConvex {a : ℝ} {μ : R2 → ℝ} {M K : ℝ≥0}
     (hM : ∀ p, ‖MathlibExt.Analysis.Scattering.GeodesicFlowXRayPassage2D.geodesicVecField μ p‖ ≤ M)
@@ -113,7 +114,8 @@ private lemma fromExtGeoConvex {a : ℝ} {μ : R2 → ℝ} {M K : ℝ≥0}
   have hres := h p t₁ t₂ t ht1 ht2
     (by rwa [← geoFlowEps_eq hM hK t₁ p]) (by rwa [← geoFlowEps_eq hM hK t₁ p])
     (by rwa [← geoFlowEps_eq hM hK t₂ p]) (by rwa [← geoFlowEps_eq hM hK t₂ p])
-  exact ⟨by rwa [geoFlowEps_eq hM hK t p], by rwa [geoFlowEps_eq hM hK t p]⟩
+  exact ⟨by rw [geoFlowEps_eq hM hK t p]; exact hres.1,
+    by rw [geoFlowEps_eq hM hK t p]; exact hres.2⟩
 
 private lemma toExtEscape {L T : ℝ} {μ : R2 → ℝ} {M K : ℝ≥0}
     (hM : ∀ p, ‖MathlibExt.Analysis.Scattering.GeodesicFlowXRayPassage2D.geodesicVecField μ p‖ ≤ M)
